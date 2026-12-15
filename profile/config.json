@@ -5,29 +5,179 @@
   "role": "Full-stack developer",
   "location": "Cebu, Philippines",
   "avatar": "avatar.jpg",
-  "crop": [36,0,316,316],
+  "crop": [
+    36,
+    0,
+    316,
+    316
+  ],
   "about": [
-    ["Dec 2026","Build study tools for capstone teams"],
-    ["Apr 2026","Track campus repairs with DACEConnect"],
-    ["Apr 2026","Turn browser photos into Pixora strips"],
-    ["Jan 2025","Join GitHub as @Carl46436"]
+    [
+      "Dec 2026",
+      "Build study tools for capstone teams"
+    ],
+    [
+      "Apr 2026",
+      "Track campus repairs with DACEConnect"
+    ],
+    [
+      "Apr 2026",
+      "Turn browser photos into Pixora strips"
+    ],
+    [
+      "Jan 2025",
+      "Join GitHub as @Carl46436"
+    ]
   ],
   "stack": [
-    ["TypeScript","Typescript"],["JavaScript","Javascript"],["React","React"],["Next.js","Nextdotjs"],
-    ["Tailwind","Tailwindcss"],["HTML","Html5"],["CSS","Css"],["Expo","Expo"],
-    ["Node.js","Nodedotjs"],["PHP","Php"],["PostgreSQL","Postgresql"],["MySQL","Mysql"],
-    ["Supabase","Supabase"],["Vercel","Vercel"],["Render","Render"],["Git","Git"]
+    [
+      "TypeScript",
+      "Typescript"
+    ],
+    [
+      "JavaScript",
+      "Javascript"
+    ],
+    [
+      "React",
+      "React"
+    ],
+    [
+      "Next.js",
+      "Nextdotjs"
+    ],
+    [
+      "Tailwind",
+      "Tailwindcss"
+    ],
+    [
+      "HTML",
+      "Html5"
+    ],
+    [
+      "CSS",
+      "Css"
+    ],
+    [
+      "Expo",
+      "Expo"
+    ],
+    [
+      "Node.js",
+      "Nodedotjs"
+    ],
+    [
+      "PHP",
+      "Php"
+    ],
+    [
+      "PostgreSQL",
+      "Postgresql"
+    ],
+    [
+      "MySQL",
+      "Mysql"
+    ],
+    [
+      "Supabase",
+      "Supabase"
+    ],
+    [
+      "Vercel",
+      "Vercel"
+    ],
+    [
+      "Render",
+      "Render"
+    ],
+    [
+      "Git",
+      "Git"
+    ]
   ],
   "projects": [
-    {"name":"DACEConnect","icon":"school","description":"Report a repair or borrow equipment on campus.","tags":["React Native","Supabase"],"url":"https://daceconnect-web.vercel.app/","label":"Live app"},
-    {"name":"CapstoneAI","icon":"bulb","description":"Turn a local problem into a research question.","tags":["Next.js","Gemini"],"url":"https://capstoneai.vercel.app/","label":"Live app"},
-    {"name":"CapstoneOS","icon":"folder","description":"Organize sources and practice your defense.","tags":["TypeScript","Next.js"],"url":"https://capstoneos.vercel.app/","label":"Live app"},
-    {"name":"SeatSync","icon":"desk","description":"Find a library seat and check in with a QR code.","tags":["PHP","MySQL"],"url":"https://carldev-portfolio.vercel.app/projects/seatsync","label":"Case study"}
+    {
+      "name": "DACEConnect",
+      "icon": "school",
+      "description": "Report a broken fan, track the repair or borrow equipment.",
+      "tags": [
+        "React Native",
+        "Supabase"
+      ],
+      "url": "https://daceconnect-web.vercel.app/",
+      "label": "Live app",
+      "screens": [
+        "daceconnect",
+        "daceconnect-catalogue"
+      ]
+    },
+    {
+      "name": "CapstoneAI",
+      "icon": "bulb",
+      "description": "Turn a campus problem into a research topic and check its scope.",
+      "tags": [
+        "Next.js",
+        "Gemini"
+      ],
+      "url": "https://capstoneai.vercel.app/",
+      "label": "Live app",
+      "screens": [
+        "capstoneai",
+        "capstoneai-generate"
+      ]
+    },
+    {
+      "name": "CapstoneOS",
+      "icon": "folder",
+      "description": "Build surveys, analyze responses and practice your defense.",
+      "tags": [
+        "TypeScript",
+        "Next.js"
+      ],
+      "url": "https://capstoneos.vercel.app/",
+      "label": "Live app",
+      "screens": [
+        "capstoneos-statistics",
+        "capstoneos-survey"
+      ]
+    },
+    {
+      "name": "SeatSync",
+      "icon": "desk",
+      "description": "Find an open library seat, reserve it and check in by QR code.",
+      "tags": [
+        "PHP",
+        "MySQL"
+      ],
+      "url": "https://carldev-portfolio.vercel.app/projects/seatsync",
+      "label": "Case study",
+      "screens": [
+        "seatsync",
+        "seatsync-map"
+      ]
+    }
   ],
   "links": [
-    ["Portfolio","Globe","https://carldev-portfolio.vercel.app/"],
-    ["GitHub","Github","https://github.com/Carl46436"],
-    ["Instagram","Instagram","https://www.instagram.com/crlzro_/"],
-    ["Email","Mail","mailto:carl46436@gmail.com"]
-  ]
+    [
+      "Portfolio",
+      "Globe",
+      "https://carldev-portfolio.vercel.app/"
+    ],
+    [
+      "GitHub",
+      "Github",
+      "https://github.com/Carl46436"
+    ],
+    [
+      "Instagram",
+      "Instagram",
+      "https://www.instagram.com/crlzro_/"
+    ],
+    [
+      "Email",
+      "Mail",
+      "mailto:carl46436@gmail.com"
+    ]
+  ],
+  "intro": "I’m a fourth-year BSIT student at Cebu Technological University – Daanbantayan Campus. I build apps that help students find a library seat, report a broken fan or plan a capstone.\n\n**I’m looking for a web or mobile development internship (OJT) in Cebu.** [Portfolio](https://carldev-portfolio.vercel.app/) · [Email me](mailto:carl46436@gmail.com)"
 }

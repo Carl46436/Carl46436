@@ -5,7 +5,9 @@ import {fileURLToPath} from 'node:url'
 import sharp from 'sharp'
 import subsetFont from 'subset-font'
 import * as icons from 'simple-icons'
-import {art,wordmark,lines,palettes} from './art.mjs'
+import {studio} from './studio.mjs'
+import {snake} from './snake.mjs'
+import {wordmark,lines,palettes} from './art.mjs'
 import {offset,shares,streaks,validate} from './data.mjs'
 import {makePreview} from './preview.mjs'
 
@@ -32,8 +34,6 @@ const wrap=(sentence,width)=>{
   return s
 }
 await mkdir('profile/cards',{recursive:true})
-const [left,top,width,height]=c.crop
-const portrait=await sharp('profile/'+c.avatar).rotate().extract({left,top,width,height}).resize(40,40).greyscale().normalise().raw().toBuffer()
 const letterGrid=wordmark(c.brand)
 const cards=[]
 const style=`
@@ -74,7 +74,7 @@ async function add(id,w,h,alt,draw,link=null){
   const card={id,w,h,alt,link}
   for(const theme of ['dark','light']){
     p=palettes[theme];chars=''
-    const body=draw()
+    const body=await draw(theme)
     const letters=Array.from(new Set(chars+' ')).sort().join('')
     if(!fonts.has(letters))fonts.set(letters,(await subsetFont(font,letters,{targetFormat:'woff2'})).toString('base64'))
     const css=`@font-face{font-family:JB;src:url(data:font/woff2;base64,${fonts.get(letters)}) format('woff2');font-weight:600}`+style
@@ -87,26 +87,20 @@ async function add(id,w,h,alt,draw,link=null){
   cards.push(card)
 }
 
-await add('header',1280,420,`${c.name} (@${c.login}) • ${c.brand} • ${c.role} in ${c.location}`,()=>{
-  const pitch=800/(6*c.brand.length-1)
-  let body=box(37,37,346,346,p.tile,p.edge,16)
-  // Group by diagonal, so the portrait uses 79 animation tracks instead of 1,600.
-  const diagonals=Array(79).fill('')
-  portrait.forEach((lum,i)=>{
-    const x=i%40,y=Math.floor(i/40)
-    const level=Math.min(6,Math.floor(Math.pow(lum/255,.79)*7))
-    diagonals[x+y]+=rect(50+x*8,50+y*8,7.48,7.48,p.portrait[level],.95)
-  })
-  body+=diagonals.map((line,i)=>group(line,11*i,'reveal')).join('')
-  body+=group(text(430,78,30,'@'+c.login,p.accent)+icon('Pin',897,50,31,p.sub)+text(1230,77,28,c.location,p.sub,'end',289),20)
+await add('header',1280,512,`${c.name} (@${c.login}) • ${c.brand} • ${c.role} in ${c.location}. Pixel art of Carl coding beside an orange cat on a rainy day.`,async theme=>{
+  const pitch=512/(6*c.brand.length-1)
+  let body=await studio(theme==='light',p.bg)
+  body+=icon('Terminal',47,65,43)+text(108,98,35,'@'+c.login,p.accent)
+  body+=rect(326,66,18,36,p.accent,2,'class="caret"')
   for(const cell of letterGrid){
-    const {x,y,on}=cell,px=430+x*pitch,py=118+y*pitch
+    const {x,y,on}=cell,px=49+x*pitch,py=155+y*pitch
     const rand=(x*97+y*79+13*x*y+x*x*13)%19
-    body+=rect(px,py,pitch-2.6,pitch-2.6,rand<3?p.edge:p.heat[0],3.4)
-    if(on)body+=rect(px,py,pitch-2.6,pitch-2.6,[p.accent,p.accent,p.heat[4],p.accent,p.accent][rand%5],3.4,motion(55+x*26+y*12,'light'))
-    else if(rand<4)body+=rect(px,py,pitch-2.6,pitch-2.6,p.heat[2],3.4,`opacity=".18"`)
+    body+=rect(px,py,pitch-1.55,pitch-1.55,rand<3?p.edge:p.heat[0],1.75)
+    if(on)body+=rect(px,py,pitch-1.55,pitch-1.55,rand%5===2?p.heat[4]:p.accent,1.75,motion(50+x*22+y*10,'light'))
   }
-  body+=group(text(430,322,46,c.name,p.fg,'start',789)+text(430,373,31,c.role,p.sub),480)
+  body+=text(47,319,47,c.name,p.fg,'start',526)
+  body+=text(48,379,39,c.role,p.fg,'start',526)
+  body+=icon('Pin',46,415,35,p.accent)+text(94,444,33,c.location,p.sub,'start',473)
   return body
 })
 
@@ -183,6 +177,7 @@ await add('streak',1280,415,`Activity from ${d.from} to ${d.to}. ${summary.total
     if(i>=summary.start&&i<=summary.end)b+=rect(x+.6,y+.6,step-5,step-5,'none',3.4,
       `stroke="${p.fg}" stroke-width="2.4" ${motion(670+660*(i-summary.start)/summary.best,'light')}`)
   })
+  b+=snake(d.activity,pad,step,p)
   const metrics=[
     [44,summary.total,'contributions','Last 365 days'],
     [437,days(summary.current),'current streak','As of '+date(d.to,true)],
@@ -196,34 +191,48 @@ await add('streak',1280,415,`Activity from ${d.from} to ${d.to}. ${summary.total
   })
   return b
 })
-await add('projects',1280,102,'Selected projects',()=>heading('Grid','Selected projects')+tiles(1116,40,5,20,25))
+await add('projects',1280,112,'Selected projects',()=>icon('Grid',45,32,47)+text(115,73,46,'Selected projects')+tiles(1114,46,5,20,25))
 for(const [i,project] of c.projects.entries()){
-  const {name,description,label,url,tags}=project
-  await add('project-'+(i+1),630,318,`${name} — ${label}. ${description} ${tags.join(', ')}.`,()=>{
-    let b=''
-    const ink=['none',p.heat[1],p.heat[3],p.accent,p.fg]
-    const grid=art[project.icon]||art.folder
-    grid.forEach((line,y)=>{
-      let row=''
-      Array.from(line).forEach((ch,x)=>{if(ch!=='.')row+=rect(35+x*6.5,32+y*6.5,6.2,6.2,ink[+ch],.8)})
-      b+=group(row,40*y,'pop')
-    })
-    b+=group(text(158,76,43,name,p.fg,'start',372)+text(158,116,24,label,p.accent)+icon('Arrow',555,43,40),100)
-    const lines=wrap(description,32)
-    if(lines.length>2)throw Error('Shorten the two-line description for '+name)
-    lines.forEach((str,i)=>b+=group(text(36,183+i*40,30,str,p.fg,'start',558),320+110*i))
-    let x=38
-    tags.forEach((tag,i)=>{
-      b+=group(rect(x,267,14,14,p.heat[i?3:4],2)+text(x+26,283,24,tag,p.sub),580+90*i)
-      x+=tag.length*14.4+67
-    })
-    return b
+  const {name,description,label,url,tags,screens}=project
+  const views=await Promise.all(screens.map(async file=>{
+    const data=await sharp('profile/'+file+'.webp').resize({width:1000,withoutEnlargement:true}).webp({quality:88}).toBuffer()
+    return 'data:image/webp;base64,'+data.toString('base64')
+  }))
+  await add('project-'+(i+1),1280,456,`${name} — ${label}. ${description} ${tags.join(', ')}.`,()=>{
+    const mobile=i===0
+    let b=`<style>
+    @keyframes slide{0%,36%,96%,100%{opacity:0;transform:translateY(9px)}44%,88%{opacity:1;transform:translateY(0)}}
+    @media(prefers-reduced-motion:no-preference){.secondView{animation:slide 11s ease-in-out ${-i*1.55}s infinite}}
+    </style>`
+    b+=text(44,69,31,('0'+(i+1))+'  /  '+label.toUpperCase(),p.accent)+icon('Arrow',551,36,42)
+    b+=text(40,159,73,name,p.fg,'start',556)
+    const rows=wrap(description,25)
+    if(rows.length>3)throw Error('Shorten the project description for '+name)
+    rows.forEach((row,j)=>b+=text(43,230+55*j,38,row,p.fg,'start',553))
+    let x=45
+    for(const tag of tags){
+      b+=rect(x,387,15,15,p.accent,3)+text(x+29,405,31,tag,p.sub)
+      x+=tag.length*18.6+65
+    }
+    b+=box(630,31,615,393,p.tile,p.edge,15)
+    b+=dot(653,52,6,p.accent)+dot(674,52,6,p.heat[2])+dot(695,52,6,p.heat[1])
+    b+=`<defs><clipPath id="screen"><rect x="639" y="72" width="597" height="343" rx="7"/></clipPath></defs>
+    <g clip-path="url(#screen)"><image href="${views[0]}" x="639" y="72" width="597" height="343" preserveAspectRatio="xMidYMin slice"/>
+    <g class="secondView" opacity="0">`
+    if(mobile){
+      b+=box(1029,76,168,338,'#161526','#161526',21)
+      b+=`<image href="${views[1]}" x="1039" y="84" width="148" height="322" preserveAspectRatio="xMidYMid meet"/>`
+    }else{
+      b+=`<image href="${views[1]}" x="639" y="72" width="597" height="343" preserveAspectRatio="xMidYMin slice"/>`
+    }
+    return b+'</g></g>'
   },url)
 }
+
 for(const [i,[name,key,url]] of c.links.entries()){
-  await add('link-'+(i+1),300,98,`${name} · ${url.replace('mailto:','')}`,()=>{
-    const x=(300-50-name.length*17.4)/2
-    return group(icon(key,x,30,38)+text(x+53,59,29,name),100*i,'flip')
+  await add('link-'+(i+1),450,96,`${name} · ${url.replace('mailto:','')}`,()=>{
+    const x=(450-60-name.length*20.4)/2
+    return group(icon(key,x,26,44)+text(x+62,60,34,name),100*i,'flip')
   },url)
 }
 await add('footer',1280,103,'git push origin main — Everything up-to-date',()=>{
@@ -233,13 +242,13 @@ await add('footer',1280,103,'git push origin main — Everything up-to-date',()=
 
 function picture(card){
   const {w,alt,dark,light,link}=card
-  const pct=w===1280?100:w===630?49:24
+  const pct=w===1280?100:49
   const img=`<picture><source media="(prefers-color-scheme: dark)" srcset="${dark.file}"><img src="${light.file}" width="${pct}%" alt="${esc(alt)}"></picture>`
   return link?`<a href="${esc(link)}">${img}</a>`:img
 }
-const groups=[[0],[1],[2],[3,4],[5],[6],[7,8],[9,10],[11,12,13,14],[15]]
+const groups=[[0],[6],[7],[8],[9],[10],[2],[1],[5],[3,4],[11,12],[13,14],[15]]
 const rows=groups.map(g=>g.map(i=>cards[i]))
-const doc=rows.map(row=>'<p align="center">\n'+row.map(picture).join('\n')+'\n</p>').join('\n\n')
+const doc=rows.map((row,i)=>(i===1?c.intro+'\n\n':'')+'<p align="center">\n'+row.map(picture).join('\n')+'\n</p>').join('\n\n')
 await writeFile('README.md',doc+'\n')
 await writeFile('preview.html',makePreview(rows,c,d,esc))
 console.log('Rendered '+cards.length*2+' SVGs, README.md and preview.html for @'+c.login+' through '+d.to)
