@@ -1,7 +1,8 @@
 name: Refresh profile cards
 on:
   schedule:
-    - cron: '23 22 * * *'
+    # 05:17, 12:17, 17:17, 19:17 and 22:17 in Manila (UTC+8).
+    - cron: '17 4,9,11,14,21 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -38,6 +39,7 @@ jobs:
           cp profile/data/github.json profile/snapshot.json
           npm run render
           npm test
+          node --test profile/v3.test.mjs
           python3 -c "import pathlib, xml.etree.ElementTree as E; [E.parse(p) for p in pathlib.Path('profile/cards').glob('*.svg')]"
       - name: Commit only changed output
         run: |
