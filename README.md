@@ -7,7 +7,7 @@ I’m a fourth-year BSIT student at Cebu Technological University – Daanbantay
 **I’m looking for a development internship (OJT) in Cebu.** [Download résumé (PDF)](https://github.com/Carl46436/Carl46436/raw/main/profile/Carl-James-Patenio-Resume.pdf) · [Portfolio](https://carldev-portfolio.vercel.app/) · [Email me](mailto:carl46436@gmail.com)
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Featured projects. Public homepage checks as of Dec 15, 9:03 PM PHT"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Featured projects. Public homepage checks as of Dec 15, 9:04 PM PHT"></picture>
 </p>
 
 <p align="center">
@@ -59,11 +59,11 @@ I’m a fourth-year BSIT student at Cebu Technological University – Daanbantay
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/monthly-dark.svg"><img src="profile/cards/monthly-light.svg" width="100%" alt="Monthly GitHub contributions through 2026-12-15. 2026-01, 0. 2026-02, 0. 2026-03, 38. 2026-04, 45. 2026-05, 3. 2026-06, 0. 2026-07, 0. 2026-08, 0. 2026-09, 2. 2026-10, 0. 2026-11, 0. 2026-12, 12"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/monthly-dark.svg"><img src="profile/cards/monthly-light.svg" width="100%" alt="Monthly GitHub contributions through 2026-12-15. 2026-01, 0. 2026-02, 0. 2026-03, 38. 2026-04, 45. 2026-05, 3. 2026-06, 0. 2026-07, 0. 2026-08, 0. 2026-09, 2. 2026-10, 0. 2026-11, 0. 2026-12, 13"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Activity from 2025-12-16 to 2026-12-15. 100 contributions. Current streak 1 day. Longest 5 days (Apr 14 – Apr 18)."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Activity from 2025-12-16 to 2026-12-15. 101 contributions. Current streak 1 day. Longest 5 days (Apr 14 – Apr 18)."></picture>
 </p>
 
 <p align="center">
