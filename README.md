@@ -11,12 +11,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Public GitHub activity through 2026-12-15. Commits 72, PRs 1, Issues 0, Stars 0, Repos 14. Commits, PRs and issues cover 365 days. Stars and repositories are totals."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Public GitHub activity through 2026-12-15. Commits 76, PRs 1, Issues 0, Stars 0, Repos 15. Commits, PRs and issues cover 365 days. Stars and repositories are totals."></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Public code by size. TypeScript 46%, JavaScript 35%, HTML 12%, CSS 3%, Other 4%. Excludes forks and this profile."></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Activity from 2025-12-16 to 2026-12-15. 91 contributions. Current streak 0 days. Longest 5 days (Apr 14 – Apr 18)."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Activity from 2025-12-16 to 2026-12-15. 98 contributions. Current streak 1 day. Longest 5 days (Apr 14 – Apr 18)."></picture>
 </p>
 
 <p align="center">
