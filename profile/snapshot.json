@@ -380,9 +380,47 @@
     1,
     1,
     0,
-    8
+    9
   ],
-  "commits": 78,
+  "commits": 79,
   "prs": 1,
-  "issues": 0
+  "issues": 0,
+  "recent": [
+    {
+      "name": "DACE_FACILITY_FRONTEND",
+      "language": "JavaScript",
+      "pushedAt": "2026-12-07T22:28:05Z"
+    },
+    {
+      "name": "EyeGasto-Fully-updated",
+      "language": "TypeScript",
+      "pushedAt": "2026-05-17T17:27:08Z"
+    },
+    {
+      "name": "Core9AI-2-",
+      "language": "JavaScript",
+      "pushedAt": "2026-04-21T07:36:10Z"
+    }
+  ],
+  "checks": {
+    "checkedAt": "2026-12-15T13:03:56.644Z",
+    "sites": [
+      {
+        "name": "DACEConnect",
+        "status": "online"
+      },
+      {
+        "name": "CapstoneAI",
+        "status": "online"
+      },
+      {
+        "name": "CapstoneOS",
+        "status": "online"
+      },
+      {
+        "name": "SeatSync",
+        "status": "unverified"
+      }
+    ]
+  }
 }

@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 96" width="450" height="96" role="img" aria-labelledby="title"><title id="title">Email · carl46436@gmail.com</title><style>@font-face{font-family:JB;src:url(data:font/woff2;base64,d09GMgABAAAAAAPQABAAAAAAB2AAAAN1AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbHhxaBmA/U1RBVDYAVBEICoNIgwELFgABNgIkAygEIAWEHAcgDAcb6wXIHoVN2V748OCamWTGrNRcjuPUR/lfuvT9XR2ZcY0IOpYdAILp4y6EbSZ9xAP/a9/um12fNVGSWjOR6F75JDKHTKjmkUS29mXdbceD/3y9hPgWWwu4F0jL6phwPv2p+l82YDz54rlSASvYK/2LdXO/FveksYBKsHECjQVaKkgBo72CSa17qzUS1WPsUUwmczdzj8Q9EQRwAgAAwxCOaGgRAjgIEoQWLm7shJ4EgKoCGEamcsx5cVieNQUuAFq9skHAAVRVAMcmOnzMNAl6ACEkAPpHtBhCOCnqjdbTALsF6wENYz9tlR7mAgMDcid/pX4+gGfaTM5K/p+AJymxDZR432A90U8gaBCixwBeCBCJndtnn0UA5bQ8iUpBGI6w4AYACAAwAAd44QjgRVIKcKLHSIQqMsXkjMpCJlVlfquPMsczB5qnAIQez6hKAYADAPAC6ADLwW7gRwOcsGvarCPYXhQcF7rGFsUaZziBqq5bN1yMOM7Zu/DWqsNvcvHtIyokh4QLE2s3RggOG7oLb+LgyB3ImTnC+THLNtZIyzyO4ZjDvO7iuzeRiek1KuTLW+Gt+lsO3Rrh4oxvuwuvN/28bp39ttECv842/DV07extah3rGdmuAyOpCataTupXnO8bNM80dc+ZYfTMKRqojurJqc5NrN4qyZ7+JWg++LzjXKl7dOWgJdPN8QlNma9eKb1JoZEh5xU5PXKt17/Rnrik1OoiOfL7aErIyG8sPZkTdN+v7kjw8+4EPwOy5IMYvBz1RLTvjureHda2C1EPCaBlKJeDXgA0AxvOKqv3EIDNyK56evD6ttKZ//M5/wPw/uOLA9D48/2fX5AJZ+t327QYACD4ZSwxQ0tXTUHI76D9/YwB5FubEYQcpwHgowBwsF2+W3IR4HEcAzhYgqNsA4BHfgklyW5RxsUZyhWzD0o21QjQbGolCi8hwIlPgqvs8NpuHADtpppMNkWdWWSTKEx6WChs7GapZzFLuRlkiilmajLVFFMl6WAxmaLcVJOYdbOYYSalvyukS5YuTVqfvQL1yhVEon09m9kmkc1wRUVxLTorTDXNfDOOSQjpUjkmdCpYuojb1GqGqcZYmLyNZWabxW7qoVyIjWT4daaZKV+KFDaKWexmM0pmMtVkKR9MmnKDeByOfFMt0gEk/17IrH6ZfRcAAA==) format('woff2');font-weight:600}
 text{font-family:JB,"Liberation Mono",monospace;font-weight:600}
-@keyframes reveal{0%,100%{opacity:0;transform:translateY(6px)}4%,93%{opacity:1;transform:none}98%{opacity:0;transform:none}}
-@keyframes pop{0%,100%{transform:scale(.15);opacity:0}3%{transform:scale(1.05);opacity:1}5%,93%{transform:scale(1);opacity:1}98%{transform:scale(.3);opacity:0}}
-@keyframes flip{0%,100%{transform:scaleX(.04);opacity:.1}5%,93%{transform:none;opacity:1}98%{transform:scaleX(.04);opacity:0}}
-@keyframes drop{0%,100%{opacity:0;transform:translateY(-24px)}3%,93%{opacity:1;transform:none}98%{opacity:0;transform:none}}
-@keyframes light{0%,100%{opacity:.05}3%{opacity:1}10%{filter:brightness(1)}14%{filter:brightness(1.6)}19%,93%{filter:brightness(1);opacity:1}98%{opacity:.05}}
-@keyframes draw{0%,100%{transform:scaleY(0)}10%,93%{transform:scaleY(1)}98%{transform:scaleY(0)}}
+@keyframes reveal{0%{opacity:0;transform:translateY(6px)}4%,100%{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.15);opacity:0}3%{transform:scale(1.05);opacity:1}5%,100%{transform:scale(1);opacity:1}}
+@keyframes flip{0%{transform:scaleX(.04);opacity:.1}5%,100%{transform:none;opacity:1}}
+@keyframes drop{0%{opacity:0;transform:translateY(-24px)}3%,100%{opacity:1;transform:none}}
+@keyframes light{0%{opacity:.05}3%{opacity:1}10%{filter:brightness(1)}14%{filter:brightness(1.6)}19%,100%{filter:brightness(1);opacity:1}}
+@keyframes draw{0%{transform:scaleY(0)}10%,100%{transform:scaleY(1)}}
 @media (prefers-reduced-motion:no-preference){
- .m{transform-box:fill-box;transform-origin:center;animation:reveal 12s ease-in-out var(--t,0ms) infinite both}
+ .m{transform-box:fill-box;transform-origin:center;animation:reveal 12s ease-in-out var(--t,0ms) 1 both}
  .pop{animation-name:pop}.drop{animation-name:drop}.light{animation-name:light}.flip{animation-name:flip}.draw{animation-name:draw;transform-origin:top}
 }
 @media (prefers-reduced-motion:reduce){.m{animation:none!important}}
