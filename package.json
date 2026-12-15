@@ -1,0 +1,21 @@
+{
+  "name": "carldev-profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "npm run fetch && npm run render && npm test"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.2.5",
+    "sharp": "0.34.5",
+    "simple-icons": "16.5.0",
+    "subset-font": "2.4.0"
+  }
+}
