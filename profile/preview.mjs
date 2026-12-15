@@ -43,7 +43,7 @@ function paint(){
     const src=img.dataset[mode]
     if(!still){img.src=src;continue}
     const [head,body]=src.split(',')
-    img.src=head+','+btoa(atob(body).replace('</style>','*{animation:none!important}.snake{display:none!important}</style>'))
+    img.src=head+','+btoa(atob(body).replace('</style>','*{animation:none!important}.snake,.demo{display:none!important}.poster{display:inline!important}</style>'))
   }
 }
 get('dark').onclick=()=>{mode='dark';paint()}

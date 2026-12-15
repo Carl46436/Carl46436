@@ -2,7 +2,8 @@
 import {mkdir,readFile,writeFile,rename} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 import {offset,windowFor,validate} from './data.mjs'
-const {login}=JSON.parse(await readFile(new URL('config.json',import.meta.url)))
+import {latest,monitor} from './live.mjs'
+const {login,projects,excludeRecent}=JSON.parse(await readFile(new URL('config.json',import.meta.url)))
 const token=process.env.GITHUB_TOKEN
 const request=async (path,payload)=>{
   const response=await fetch('https://api.github.com/'+path,{
@@ -26,7 +27,7 @@ export async function collect(api,today){
         pageInfo {hasNextPage endCursor}
         totalCount
         nodes {
-          name isFork stargazerCount
+          name isFork isArchived isPrivate pushedAt primaryLanguage { name } stargazerCount
           languages(first:100,orderBy:{field:SIZE,direction:DESC}) {
             totalSize edges { size node { name } }
           }
@@ -35,6 +36,7 @@ export async function collect(api,today){
     }
   }`
   const languages=Object.create(null), calendar=new Map()
+  const actualRepos=[]
   let stars=0,followers,repos,after=null,seen=0
   do{
     const variables={login,from:from+'T00:00:00Z',to:to+'T23:59:59Z',after}
@@ -46,6 +48,7 @@ export async function collect(api,today){
     repos=page.totalCount
     for(const repo of page.nodes){
       seen++
+      actualRepos.push(repo)
       if(repo.isFork) continue
       stars+=repo.stargazerCount
       if(repo.name.toLowerCase()===login.toLowerCase()) continue
@@ -66,12 +69,13 @@ export async function collect(api,today){
   const commits=await search('commits','author-date:')
   const prs=await search('issues','type:pr created:')
   const issues=await search('issues','type:issue created:')
-  return validate({login,from,to,followers,repos,stars,languages,activity,commits,prs,issues},login)
+  return validate({login,from,to,followers,repos,stars,languages,activity,commits,prs,issues,recent:latest(actualRepos,login,excludeRecent)},login)
 }
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url){
   if(!token) console.log('No GITHUB_TOKEN. Keeping the last public snapshot.')
   else {
-    const result=await collect(request,new Date().toISOString().slice(0,10))
+    const [result,checks]=await Promise.all([collect(request,new Date().toISOString().slice(0,10)),monitor(projects)])
+    result.checks=checks
     const directory=new URL('data/',import.meta.url)
     await mkdir(directory,{recursive:true})
     await writeFile(new URL('github.tmp',directory),JSON.stringify(result,null,2)+'\n')

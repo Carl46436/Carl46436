@@ -1,3 +1,5 @@
+import {sceneAt,weekly,months} from './live.mjs'
+import {arcade} from './arcade.mjs'
 import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {existsSync} from 'node:fs'
 import {createHash} from 'node:crypto'
@@ -38,14 +40,14 @@ const letterGrid=wordmark(c.brand)
 const cards=[]
 const style=`
 text{font-family:JB,"Liberation Mono",monospace;font-weight:600}
-@keyframes reveal{0%,100%{opacity:0;transform:translateY(6px)}4%,93%{opacity:1;transform:none}98%{opacity:0;transform:none}}
-@keyframes pop{0%,100%{transform:scale(.15);opacity:0}3%{transform:scale(1.05);opacity:1}5%,93%{transform:scale(1);opacity:1}98%{transform:scale(.3);opacity:0}}
-@keyframes flip{0%,100%{transform:scaleX(.04);opacity:.1}5%,93%{transform:none;opacity:1}98%{transform:scaleX(.04);opacity:0}}
-@keyframes drop{0%,100%{opacity:0;transform:translateY(-24px)}3%,93%{opacity:1;transform:none}98%{opacity:0;transform:none}}
-@keyframes light{0%,100%{opacity:.05}3%{opacity:1}10%{filter:brightness(1)}14%{filter:brightness(1.6)}19%,93%{filter:brightness(1);opacity:1}98%{opacity:.05}}
-@keyframes draw{0%,100%{transform:scaleY(0)}10%,93%{transform:scaleY(1)}98%{transform:scaleY(0)}}
+@keyframes reveal{0%{opacity:0;transform:translateY(6px)}4%,100%{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.15);opacity:0}3%{transform:scale(1.05);opacity:1}5%,100%{transform:scale(1);opacity:1}}
+@keyframes flip{0%{transform:scaleX(.04);opacity:.1}5%,100%{transform:none;opacity:1}}
+@keyframes drop{0%{opacity:0;transform:translateY(-24px)}3%,100%{opacity:1;transform:none}}
+@keyframes light{0%{opacity:.05}3%{opacity:1}10%{filter:brightness(1)}14%{filter:brightness(1.6)}19%,100%{filter:brightness(1);opacity:1}}
+@keyframes draw{0%{transform:scaleY(0)}10%,100%{transform:scaleY(1)}}
 @media (prefers-reduced-motion:no-preference){
- .m{transform-box:fill-box;transform-origin:center;animation:reveal 12s ease-in-out var(--t,0ms) infinite both}
+ .m{transform-box:fill-box;transform-origin:center;animation:reveal 12s ease-in-out var(--t,0ms) 1 both}
  .pop{animation-name:pop}.drop{animation-name:drop}.light{animation-name:light}.flip{animation-name:flip}.draw{animation-name:draw;transform-origin:top}
 }
 @media (prefers-reduced-motion:reduce){.m{animation:none!important}}
@@ -87,20 +89,30 @@ async function add(id,w,h,alt,draw,link=null){
   cards.push(card)
 }
 
-await add('header',1280,512,`${c.name} (@${c.login}) • ${c.brand} • ${c.role} in ${c.location}. Pixel art of Carl coding beside an orange cat on a rainy day.`,async theme=>{
+const scene=sceneAt(new Date(d.checks?.checkedAt||Date.now()))
+await add('header',1280,512,`${c.name} (@${c.login}) • ${c.brand} • ${c.role} in ${c.location}. Pixel art of Carl coding beside an orange cat in Cebu, ${scene}.`,async theme=>{
   const pitch=512/(6*c.brand.length-1)
-  let body=await studio(theme==='light',p.bg)
-  body+=icon('Terminal',47,65,43)+text(108,98,35,'@'+c.login,p.accent)
-  body+=rect(326,66,18,36,p.accent,2,'class="caret"')
+  let body=await studio(scene,p.bg)
+  body+=`<style>
+    @keyframes terminal{0%{transform:scaleX(0)}21%,92%{transform:scaleX(1)}98%,100%{transform:scaleX(0)}}
+    @keyframes typing{0%{transform:translateX(0)}21%,92%{transform:translateX(337px)}98%,100%{transform:translateX(0)}}
+    @media(prefers-reduced-motion:no-preference){
+      .command{transform-origin:102px 0;animation:terminal 14s steps(17) infinite}
+      .typeCursor{animation:typing 14s steps(17) infinite}
+    }
+  </style><defs><clipPath id="typing"><rect class="command" x="102" y="47" width="337" height="57"/></clipPath></defs>`
+  body+=icon('Terminal',47,52,43)+'<g clip-path="url(#typing)">'+text(102,88,33,'echo "@'+c.login+'"',p.accent)+'</g>'
+  body+='<g class="typeCursor" transform="translate(337 0)">'+rect(109,59,15,34,p.accent,2,'class="caret"')+'</g>'
   for(const cell of letterGrid){
-    const {x,y,on}=cell,px=49+x*pitch,py=155+y*pitch
+    const {x,y,on}=cell,px=49+x*pitch,py=137+y*pitch
     const rand=(x*97+y*79+13*x*y+x*x*13)%19
     body+=rect(px,py,pitch-1.55,pitch-1.55,rand<3?p.edge:p.heat[0],1.75)
     if(on)body+=rect(px,py,pitch-1.55,pitch-1.55,rand%5===2?p.heat[4]:p.accent,1.75,motion(50+x*22+y*10,'light'))
   }
-  body+=text(47,319,47,c.name,p.fg,'start',526)
-  body+=text(48,379,39,c.role,p.fg,'start',526)
-  body+=icon('Pin',46,415,35,p.accent)+text(94,444,33,c.location,p.sub,'start',473)
+  body+=text(47,299,47,c.name,p.fg,'start',526)
+  body+=text(48,360,39,c.role,p.fg,'start',526)
+  body+=icon('Pin',46,389,32,p.accent)+text(90,416,31,c.location,p.sub,'start',473)
+  body+=dot(61,461,7,p.accent)+text(90,471,28,scene.toUpperCase()+'  /  PHT',p.accent)
   return body
 })
 
@@ -191,42 +203,61 @@ await add('streak',1280,415,`Activity from ${d.from} to ${d.to}. ${summary.total
   })
   return b
 })
-await add('projects',1280,112,'Selected projects',()=>icon('Grid',45,32,47)+text(115,73,46,'Selected projects')+tiles(1114,46,5,20,25))
+const localCheck=d.checks?.checkedAt?new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Manila',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(d.checks.checkedAt))+' PHT':'Pending'
+await add('projects',1280,110,'Featured projects. Public homepage checks as of '+localCheck,()=>icon('Grid',41,33,42)+text(106,71,40,'Featured projects')+text(1234,68,27,'Checked '+localCheck,p.sub,'end',615))
 for(const [i,project] of c.projects.entries()){
-  const {name,description,label,url,tags,screens}=project
-  const views=await Promise.all(screens.map(async file=>{
-    const data=await sharp('profile/'+file+'.webp').resize({width:1000,withoutEnlargement:true}).webp({quality:88}).toBuffer()
-    return 'data:image/webp;base64,'+data.toString('base64')
-  }))
-  await add('project-'+(i+1),1280,456,`${name} — ${label}. ${description} ${tags.join(', ')}.`,()=>{
-    const mobile=i===0
-    let b=`<style>
-    @keyframes slide{0%,36%,96%,100%{opacity:0;transform:translateY(9px)}44%,88%{opacity:1;transform:translateY(0)}}
-    @media(prefers-reduced-motion:no-preference){.secondView{animation:slide 11s ease-in-out ${-i*1.55}s infinite}}
-    </style>`
-    b+=text(44,69,31,('0'+(i+1))+'  /  '+label.toUpperCase(),p.accent)+icon('Arrow',551,36,42)
-    b+=text(40,159,73,name,p.fg,'start',556)
+  const {name,description,label,url,tags}=project
+  const demo=await readFile('profile/demo-'+(i+1)+'.gif')
+  const still=await sharp(demo,{page:14}).webp({quality:86}).toBuffer()
+  const status=d.checks?.sites?.find(s=>s.name===name)?.status
+  const state=({online:'Online',unverified:'Unverified',unavailable:'Unavailable'})[status]??'Unchecked'
+  await add('project-'+(i+1),1280,476,`${name}. Homepage ${state.toLowerCase()}. ${description} ${tags.join(', ')}. ${label}.`,theme=>{
+    const ink=status==='online'?(theme==='dark'?'#75e0b0':'#0a6246'):status==='unavailable'?p.accent:p.sub
+    let b=dot(56,52,10,ink)+text(80,62,29,state,ink)+text(545,62,28,label,p.accent,'end')+icon('Arrow',557,34,34)
+    b+=text(39,156,72,name,p.fg,'start',555)
     const rows=wrap(description,25)
     if(rows.length>3)throw Error('Shorten the project description for '+name)
-    rows.forEach((row,j)=>b+=text(43,230+55*j,38,row,p.fg,'start',553))
-    let x=45
+    rows.forEach((row,j)=>b+=text(43,231+54*j,37,row,p.fg,'start',552))
+    let x=44
     for(const tag of tags){
-      b+=rect(x,387,15,15,p.accent,3)+text(x+29,405,31,tag,p.sub)
-      x+=tag.length*18.6+65
+      const w=tag.length*16.8+41
+      b+=box(x,384,w,59,p.tile,p.edge,9)+text(x+w/2,423,28,tag,p.sub,'middle')
+      x+=w+14
     }
-    b+=box(630,31,615,393,p.tile,p.edge,15)
-    b+=dot(653,52,6,p.accent)+dot(674,52,6,p.heat[2])+dot(695,52,6,p.heat[1])
-    b+=`<defs><clipPath id="screen"><rect x="639" y="72" width="597" height="343" rx="7"/></clipPath></defs>
-    <g clip-path="url(#screen)"><image href="${views[0]}" x="639" y="72" width="597" height="343" preserveAspectRatio="xMidYMin slice"/>
-    <g class="secondView" opacity="0">`
-    if(mobile){
-      b+=box(1029,76,168,338,'#161526','#161526',21)
-      b+=`<image href="${views[1]}" x="1039" y="84" width="148" height="322" preserveAspectRatio="xMidYMid meet"/>`
-    }else{
-      b+=`<image href="${views[1]}" x="639" y="72" width="597" height="343" preserveAspectRatio="xMidYMin slice"/>`
-    }
-    return b+'</g></g>'
+    b+=box(622,37,624,401,p.tile,p.edge,15)
+    b+=dot(648,61,6,p.accent)+dot(669,61,6,p.heat[2])+dot(690,61,6,p.heat[1])
+    b+=text(1223,69,22,'DEMO  /  0'+(i+1),p.sub,'end')
+    b+=`<style>.demo{display:none}@media(prefers-reduced-motion:no-preference){.demo{display:inline}.poster{display:none}}</style>
+    <image class="poster" x="633" y="82" width="602" height="346" href="data:image/webp;base64,${still.toString('base64')}"/>
+    <image class="demo" x="633" y="82" width="602" height="346" href="data:image/gif;base64,${demo.toString('base64')}"/>`
+    return b
   },url)
+}
+const periods=months(d.activity,d.to)
+const series=periods.map(([,v])=>v)
+const lastWeek=weekly(d.activity).at(-1)
+await add('monthly',1280,396,'Monthly GitHub contributions through '+d.to+'. '+periods.map(([day,v])=>day+', '+v).join('. '),()=>{
+  let b=heading('Chart','Monthly contributions',fmt(lastWeek)+' in the last 7 days')
+  const max=Math.max(1,...series),base=308
+  for(let i=0;i<=3;i++)b+=rect(43,base-54*i,1193,2,p.edge)
+  series.forEach((v,i)=>{
+    const h=162*v/max,x=91+i*99.5
+    b+=rect(x-24,base-(h||3),48,h||3,v?p.heat[i===11?4:3]:p.sub,5,'class="bar" style="animation-delay:'+i*40+'ms"')
+    b+=text(x,base-16-h,29,fmt(v),v?p.fg:p.sub,'middle',91)
+    b+=text(x,362,26,date(periods[i][0]+'-01').split(' ')[0],p.sub,'middle')
+  })
+  return b+`<style>@keyframes riseBar{from{transform:scaleY(.05)}}@media(prefers-reduced-motion:no-preference){.bar{transform-origin:0 308px;animation:riseBar .65s ease-out both}}</style>`
+})
+const recent=d.recent??[]
+if(recent.length){
+  await add('recent',1280,109,'Latest public projects by most recent push',()=>icon('Branch',42,32,44)+text(105,71,40,'Latest public projects')+text(1236,68,26,'By last push',p.sub,'end'))
+  for(const [i,r] of recent.entries()){
+    const pushed=date(r.pushedAt.slice(0,10),true)
+    await add('repo-'+i,1280,103,`${r.name}, ${r.language}. Pushed ${pushed}.`,()=>{
+      const name=r.name.length>31?r.name.slice(0,29)+'…':r.name
+      return icon('Github',46,30,42,p.fg)+text(113,65,35,name,p.accent,'start',640)+text(795,62,28,r.language,p.sub,'start',180)+text(1188,62,26,pushed,p.fg,'end',201)+icon('Arrow',1200,35,32)
+    },`https://github.com/${c.login}/${r.name}`)
+  }
 }
 
 for(const [i,[name,key,url]] of c.links.entries()){
@@ -235,10 +266,9 @@ for(const [i,[name,key,url]] of c.links.entries()){
     return group(icon(key,x,26,44)+text(x+62,60,34,name),100*i,'flip')
   },url)
 }
-await add('footer',1280,103,'git push origin main — Everything up-to-date',()=>{
-  const blocks=repeat(20,i=>rect(471+18*i,43,15,18,p.heat[0],3)+rect(471+18*i,43,15,18,p.heat[1+Math.floor(i/5)],3,motion(i*60,'pop')))
-  return icon('Terminal',37,32,39)+text(94,62,27,'git push origin main')+blocks+group(text(1238,62,27,'Everything up-to-date',p.sub,'end'),1260)
-})
+await add('footer',1280,276,'Salamat sa pagbisita! A pixel cat collects coins along the Cebu skyline. Contact Carl by email.',()=>{
+  return arcade()+text(640,64,41,'Salamat sa pagbisita!','#fff5d4','middle')
+},c.links.find(([name])=>name==='Email')[2])
 
 function picture(card){
   const {w,alt,dark,light,link}=card
@@ -246,9 +276,22 @@ function picture(card){
   const img=`<picture><source media="(prefers-color-scheme: dark)" srcset="${dark.file}"><img src="${light.file}" width="${pct}%" alt="${esc(alt)}"></picture>`
   return link?`<a href="${esc(link)}">${img}</a>`:img
 }
-const groups=[[0],[6],[7],[8],[9],[10],[2],[1],[5],[3,4],[11,12],[13,14],[15]]
-const rows=groups.map(g=>g.map(i=>cards[i]))
-const doc=rows.map((row,i)=>(i===1?c.intro+'\n\n':'')+'<p align="center">\n'+row.map(picture).join('\n')+'\n</p>').join('\n\n')
+const groups=[['header'],['projects'],...c.projects.map((_,i)=>['project-'+(i+1)]),
+  ...(recent.length?[['recent'],...recent.map((_,i)=>['repo-'+i])]:[]),
+  ['stack'],['about'],['monthly'],['streak'],['stats','languages'],['link-1','link-2'],['link-3','link-4'],['footer']]
+const rows=groups.map(g=>g.map(id=>cards.find(card=>card.id===id)))
+const doc=rows.map((row,i)=>{
+  let html=(i===1?c.intro+'\n\n':'')+'<p align="center">\n'+row.map(picture).join('\n')+'\n</p>'
+  const id=row[0].id
+  if(id.startsWith('project-')){
+    const n=Number(id.split('-')[1]),project=c.projects[n-1]
+    const words=[`[Watch ${project.name} GIF](profile/demo-${n}.gif)`]
+    if(project.label==='Live app')words.unshift(`[Live demo](${project.url})`)
+    words.push(`[Case study](${c.links[0][2]}projects/${project.slug})`)
+    html+='\n\n'+words.join(' · ')
+  }
+  return html
+}).join('\n\n')
 await writeFile('README.md',doc+'\n')
 await writeFile('preview.html',makePreview(rows,c,d,esc))
 console.log('Rendered '+cards.length*2+' SVGs, README.md and preview.html for @'+c.login+' through '+d.to)

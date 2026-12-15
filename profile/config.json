@@ -99,7 +99,7 @@
     {
       "name": "DACEConnect",
       "icon": "school",
-      "description": "Report a broken fan, track the repair or borrow equipment.",
+      "description": "I built photo reports, repair tracking and equipment loan records.",
       "tags": [
         "React Native",
         "Supabase"
@@ -109,12 +109,13 @@
       "screens": [
         "daceconnect",
         "daceconnect-catalogue"
-      ]
+      ],
+      "slug": "daceconnect"
     },
     {
       "name": "CapstoneAI",
       "icon": "bulb",
-      "description": "Turn a campus problem into a research topic and check its scope.",
+      "description": "I connected Groq and Gemini to generate and assess research titles.",
       "tags": [
         "Next.js",
         "Gemini"
@@ -124,12 +125,13 @@
       "screens": [
         "capstoneai",
         "capstoneai-generate"
-      ]
+      ],
+      "slug": "capstoneai"
     },
     {
       "name": "CapstoneOS",
       "icon": "folder",
-      "description": "Build surveys, analyze responses and practice your defense.",
+      "description": "I built a survey editor and added local drafts for offline work.",
       "tags": [
         "TypeScript",
         "Next.js"
@@ -139,12 +141,13 @@
       "screens": [
         "capstoneos-statistics",
         "capstoneos-survey"
-      ]
+      ],
+      "slug": "capstoneos"
     },
     {
       "name": "SeatSync",
       "icon": "desk",
-      "description": "Find an open library seat, reserve it and check in by QR code.",
+      "description": "I used MySQL transactions to recheck seats before booking.",
       "tags": [
         "PHP",
         "MySQL"
@@ -154,7 +157,9 @@
       "screens": [
         "seatsync",
         "seatsync-map"
-      ]
+      ],
+      "slug": "seatsync",
+      "site": "https://seatsync.freedev.app/"
     }
   ],
   "links": [
@@ -179,5 +184,11 @@
       "mailto:carl46436@gmail.com"
     ]
   ],
-  "intro": "I’m a fourth-year BSIT student at Cebu Technological University – Daanbantayan Campus. I build apps that help students find a library seat, report a broken fan or plan a capstone.\n\n**I’m looking for a web or mobile development internship (OJT) in Cebu.** [Portfolio](https://carldev-portfolio.vercel.app/) · [Email me](mailto:carl46436@gmail.com)"
+  "intro": "I’m a fourth-year BSIT student at Cebu Technological University – Daanbantayan Campus. I build web and mobile apps for students and campus staff.\n\n**I’m looking for a development internship (OJT) in Cebu.** [Download résumé (PDF)](https://github.com/Carl46436/Carl46436/raw/main/profile/Carl-James-Patenio-Resume.pdf) · [Portfolio](https://carldev-portfolio.vercel.app/) · [Email me](mailto:carl46436@gmail.com)",
+  "excludeRecent": [
+    "PrankMalware",
+    "Test1-CAPSTONE-",
+    "whatisthis"
+  ],
+  "resume": "https://github.com/Carl46436/Carl46436/raw/main/profile/Carl-James-Patenio-Resume.pdf"
 }
