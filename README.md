@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="Carl James Patenio (@Carl46436) • CarlDev • Full-stack developer in Cebu, Philippines. Pixel art of Carl coding beside an orange cat in Cebu, midnight."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="Carl James Patenio (@Carl46436) • CarlDev • Full-stack developer in Cebu, Philippines. Pixel art of Carl coding beside an orange cat in Cebu, morning."></picture>
 </p>
 
 I’m a fourth-year BSIT student at Cebu Technological University – Daanbantayan Campus. I build web and mobile apps for students and campus staff.
@@ -7,7 +7,7 @@ I’m a fourth-year BSIT student at Cebu Technological University – Daanbantay
 **I’m looking for a development internship (OJT) in Cebu.** [Download résumé (PDF)](https://github.com/Carl46436/Carl46436/raw/main/profile/Carl-James-Patenio-Resume.pdf) · [Portfolio](https://carldev-portfolio.vercel.app/) · [Email me](mailto:carl46436@gmail.com)
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Featured projects. Public homepage checks as of Dec 18, 1:15 AM PHT"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Featured projects. Public homepage checks as of Dec 18, 8:42 AM PHT"></picture>
 </p>
 
 <p align="center">
@@ -59,15 +59,15 @@ I’m a fourth-year BSIT student at Cebu Technological University – Daanbantay
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/monthly-dark.svg"><img src="profile/cards/monthly-light.svg" width="100%" alt="Monthly GitHub contributions through 2026-12-17. 2026-01, 0. 2026-02, 0. 2026-03, 38. 2026-04, 45. 2026-05, 3. 2026-06, 0. 2026-07, 0. 2026-08, 0. 2026-09, 2. 2026-10, 0. 2026-11, 0. 2026-12, 13"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/monthly-dark.svg"><img src="profile/cards/monthly-light.svg" width="100%" alt="Monthly GitHub contributions through 2026-12-18. 2026-01, 0. 2026-02, 0. 2026-03, 38. 2026-04, 45. 2026-05, 3. 2026-06, 0. 2026-07, 0. 2026-08, 0. 2026-09, 2. 2026-10, 0. 2026-11, 0. 2026-12, 13"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Activity from 2025-12-18 to 2026-12-17. 101 contributions. Current streak 0 days. Longest 5 days (Apr 14 – Apr 18)."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Activity from 2025-12-19 to 2026-12-18. 101 contributions. Current streak 0 days. Longest 5 days (Apr 14 – Apr 18)."></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Public GitHub activity through 2026-12-17. Commits 81, PRs 1, Issues 0, Stars 0, Repos 15. Commits, PRs and issues cover 365 days. Stars and repositories are totals."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Public GitHub activity through 2026-12-18. Commits 81, PRs 1, Issues 0, Stars 0, Repos 15. Commits, PRs and issues cover 365 days. Stars and repositories are totals."></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Public code by size. TypeScript 46%, JavaScript 35%, HTML 12%, CSS 3%, Other 4%. Excludes forks and this profile."></picture>
 </p>
 
