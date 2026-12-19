@@ -1,5 +1,5 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="Carl James Patenio (@Carl46436) • CarlDev • Full-stack developer in Cebu, Philippines. Pixel art of Carl coding beside an orange cat in Cebu, morning."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="Carl James Patenio (@Carl46436) • CarlDev • Full-stack developer in Cebu, Philippines. Pixel art of Carl coding beside an orange cat in Cebu, sunset."></picture>
 </p>
 
 I’m a fourth-year BSIT student at Cebu Technological University – Daanbantayan Campus. I build web and mobile apps for students and campus staff.
@@ -7,7 +7,7 @@ I’m a fourth-year BSIT student at Cebu Technological University – Daanbantay
 **I’m looking for a development internship (OJT) in Cebu.** [Download résumé (PDF)](https://github.com/Carl46436/Carl46436/raw/main/profile/Carl-James-Patenio-Resume.pdf) · [Portfolio](https://carldev-portfolio.vercel.app/) · [Email me](mailto:carl46436@gmail.com)
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Featured projects. Public homepage checks as of Dec 19, 8:36 AM PHT"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Featured projects. Public homepage checks as of Dec 19, 6:06 PM PHT"></picture>
 </p>
 
 <p align="center">
